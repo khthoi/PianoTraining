@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nơi Này Có Anh – Bản tập piano · Piano Training</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/song.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<nav class="sitenav" aria-label="Điều hướng">
+  <a class="home" href="../../index.html">← Tất cả bài nhạc</a>
+  <span class="pn"><a href="../river-flow-in-you/index.html" rel="prev">‹ 01 · River Flow in You</a><a href="../dong-mien/index.html" rel="next">03 · Đông Miên ›</a></span>
+</nav>
+
+<div class="wrap">
+  <div class="eyebrow">Sơn Tùng M-TP · chuyển soạn piano: Mai Trọng Quý</div>
+  <h1>Nơi Này Có Anh — nốt và ngón tay từng ô nhịp</h1>
+  <p class="lede">Mọi nốt được gọi bằng tên Việt (Đô, Rê, Mi, Fa, Sol, La, Si) kèm số quãng tám. <b>Đô4 = Đô giữa</b>. Bấm vào bất kỳ nốt (hoặc hợp âm) nào trong bảng, phím tương ứng sẽ sáng lên trên hình đàn kèm số ngón và phát ra tiếng. Bấm vào số ô nhịp để sáng tất cả phím của ô đó. Trên điện thoại, hình đàn kéo ngang được và tự trượt tới phím đang sáng. Bấm <b>▶ Phát cả bài</b> để nghe bằng tiếng đại dương cầm thu âm thật; phím đang đàn sáng lên theo màu tay.</p>
+  <div class="facts">
+    <span><b>Giọng:</b> Đô trưởng — không dấu hoá, <b>cả bài chỉ dùng phím trắng</b></span>
+    <span><b>Nhịp:</b> 4/4 (4 phách một ô), có 1 ô lấy đà</span>
+    <span><b>Tốc độ:</b> ♩ = 75</span>
+    <span><b>Pedal:</b> bản gốc ghi đạp pedal vang (𝆮) mỗi ô — đạp khi đổi hợp âm, nhấc rồi đạp lại ngay</span>
+  </div>
+
+  <div class="kb-box" id="kbbox">
+    <div class="player">
+      <div class="grp">
+        <button class="btn pri" id="bPlay" type="button">▶ Phát cả bài</button>
+        <button class="btn" id="bFrom" type="button" title="Phát từ ô đang chọn trong bảng">▶ Từ ô <span id="fromN">1</span></button>
+        <button class="btn" id="bStop" type="button" disabled>■ Dừng</button>
+      </div>
+      <span class="sep2"></span>
+      <div class="grp opts">
+        <label class="chk" for="tempo">Tốc độ
+          <select id="tempo"><option value="45">45 – tập chậm</option><option value="60">60</option><option value="75" selected>75 – gốc</option></select></label>
+        <label class="chk" for="hR"><input type="checkbox" id="hR" checked>Tay phải</label>
+        <label class="chk" for="hL"><input type="checkbox" id="hL" checked>Tay trái</label>
+        <label class="chk" for="ped"><input type="checkbox" id="ped" checked>Pedal</label>
+        <label class="chk" for="met"><input type="checkbox" id="met">Đếm nhịp</label>
+        <label class="chk" for="fol"><input type="checkbox" id="fol" checked>Tự cuộn bảng</label>
+      </div>
+    </div>
+    <div class="kbscroll" id="kbscroll"><svg id="kb" viewBox="0 0 980 190" role="img" aria-label="Bàn phím piano"></svg></div>
+    <div class="status" aria-live="polite">
+      <span>Ô <b id="sBar">–</b>/25 · phách <b id="sBeat">–</b></span>
+      <span class="pill" id="sPed">PEDAL</span>
+      <span id="sDyn"></span>
+      <span class="prog"><i id="sProg"></i></span>
+      <span class="loading" id="sLoad"></span>
+    </div>
+  </div>
+  <p>Hình gồm 25 phím trắng, từ Mi2 (trầm nhất, tay trái ô 12) đến La5 (cao nhất, tay phải). Phím xanh nhạt là Đô giữa. Bài không dùng phím đen nào.</p>
+  <p>Số quãng tám đổi tại mỗi nốt Đô: từ Đô4 (Đô giữa) đến Si4 là quãng 4, từ Đô5 đến Si5 là quãng 5. Vòng tròn trên phím = số ngón (bấm số ô nhịp: phím dùng nhiều ngón sẽ ghi 1/3). Bấm lại nốt đang sáng, bấm ra ngoài bảng hoặc nhấn Esc để tắt.</p>
+
+  <h2>Thứ tự chơi (có dấu quay lại)</h2>
+  <p>Bản nhạc có hai đoạn quay lại với kết 1 và kết 2. Chơi theo đúng thứ tự này:</p>
+  <div class="namebox">
+    <div class="nb"><b>1.</b> Lấy đà → ô 1 → 2 → <i>kết 1:</i> 3 → 4</div>
+    <div class="nb"><b>2.</b> quay lại ô 1 → 2 → <i>kết 2:</i> 5 → 6</div>
+    <div class="nb"><b>3.</b> ô 7 → 8 → … → 13 → <i>kết 1:</i> 14</div>
+    <div class="nb"><b>4.</b> quay lại ô 7 → … → 13 → <i>kết 2:</i> 15</div>
+    <div class="nb"><b>5.</b> ô 16 → 17 → … → 25 (hết)</div>
+    <div class="nb"><b>Nốt nối qua vạch nhịp:</b> Sol5 cuối ô lấy đà, ô 4, ô 15 nối sang Sol5 đầu ô 1 / ô 16 — không bấm lại</div>
+  </div>
+
+
+  <h2>Cách đọc bảng</h2>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--rh-soft);border:1px solid var(--rh)"></i>Tay phải (khoá Sol)</span>
+    <span><i class="sw" style="background:var(--lh-soft);border:1px solid var(--lh)"></i>Tay trái (khoá Fa)</span>
+    <span><span class="fg">3</span> ngón tay: 1 cái · 2 trỏ · 3 giữa · 4 áp út · 5 út</span>
+    <span><span class="note l">Fa3+La3+Đô4</span> <span class="fg">5·3·1</span> hợp âm: bấm 3 phím cùng lúc, ngón ghi theo thứ tự nốt</span>
+    <span><span class="note r tied">Sol5</span> <span class="fg tied">(5)</span> nốt nối — giữ phím, không bấm lại</span>
+    <span><b class="sep">·</b> = sang phách mới</span>
+  </div>
+  <p>Trường độ ghi bằng chữ nhỏ: <em>trắng chấm</em> = 3 phách, <em>trắng</em> = 2, <em>đen chấm</em> = 1½, <em>đen</em> = 1, <em>đơn chấm</em> = ¾, <em>móc đơn</em> = ½, <em>móc kép</em> = ¼ phách. Bản nhạc gốc không in số ngón — ngón trong bảng là ngón gợi ý theo thế tay 5 ngón chuẩn.</p>
+
+  <h2>Hai thế tay của tay phải</h2>
+  <p>Giai điệu chỉ nằm trong quãng Sol4–La5, nên tay phải chỉ cần hai thế tay, và đổi thế ở các chỗ: đầu ô 6 (trên nốt Đô5 lặp), đầu ô 11 (trên nốt La4 trắng), đầu ô 15 (trên nốt Đô5 dài), đầu ô 24 (trên nốt La4 trắng). Lần quay lại 14 → 7 tay đã sẵn ở thế Sol4–Mi5. Cột "Ô nhịp" ghi thế tay của từng ô.</p>
+  <div class="namebox">
+    <div class="nb"><b>Thế Đô5–Sol5</b> · ô lấy đà, 1–5, 15–23<br>1 Đô5 · 2 Rê5 · 3 Mi5 · 4 Fa5 · 5 Sol5 — ngón cái với xuống La4 khi cần (cách 2 phím), ngón 5 với lên La5. Toàn bộ điệp khúc nằm trong thế này.</div>
+    <div class="nb"><b>Thế La4–Mi5</b> · ô 11–13, 24–25<br>1 La4 · 2 Si4 · 3 Đô5 · 4 Rê5 · 5 Mi5 — ô 12 ngón cái duỗi thêm một phím xuống Sol4 rồi trở về La4.</div>
+    <div class="nb"><b>Thế Sol4–Mi5 (mở quãng 6)</b> · ô 6–10, 14<br>1 Sol4 · 2 La4 · 3 Đô5 · 4 Rê5 · 5 Mi5 — giữa ngón 2 và 3 bỏ trống Si4; khi có Si4 thì ngón 2 bấm. Mọi nốt của đoạn lời đều có ngón riêng, ngón cái không phải bước đi đâu.</div>
+  </div>
+  <p>Tay trái: hợp âm 3 nốt luôn bấm <b>5·3·1</b> (út – giữa – cái). Rải hợp âm kiểu gốc – quãng 5 – quãng 8 (Fa2 Đô3 Fa3, Sol2 Rê3 Sol3, La2 Mi3 La3, Đô3 Sol3 Đô4) luôn bấm <b>5 2 1</b>. Khi còn Fa4 Mi4 phía trên (ô 4, 6, 14…): ngón cái <b>giữ nguyên Đô4</b>, ngón 2 vắt qua ngón cái lên Fa4, rồi ngón cái bước sang Mi4 — bàn tay chỉ xoay nhẹ, không nhảy.</p>
+
+  <div id="sections"></div>
+
+  <h2>Lưu ý khi tập</h2>
+  <div class="tips">
+    <div class="tip"><h3>Tập tay trái trước</h3><p>Tay trái chỉ có 4 hợp âm Fa – Sol – Mi thứ – La thứ và vài mẫu rải. Thuộc tay trái rồi ghép tay phải sẽ nhanh hơn nhiều. Tập không pedal trước.</p></div>
+    <div class="tip"><h3>Hợp âm tay trái: 5·3·1</h3><p>Mọi hợp âm 3 nốt đều là út – giữa – cái. Đổi từ Fa (Fa3 La3 Đô4) sang Sol (Sol3 Si3 Rê4) chỉ dịch cả bàn tay lên một phím, giữ nguyên hình bàn tay. Mi thứ → La thứ cũng vậy.</p></div>
+    <div class="tip"><h3>Ô 4, 6, 14, 15, 19, 21, 25: Đô3 Sol3 Đô4 → Fa4 Mi4 = 5 2 1 · 2 1</h3><p>Đô3 (5) Sol3 (2) Đô4 (1) như rải hợp âm bình thường. Đến Fa4, <b>ngón cái vẫn giữ Đô4</b> (đúng như dấu nối trong bản nhạc), ngón 2 vắt qua phía trên ngón cái lên Fa4 — ngón cái và ngón trỏ cách nhau 3 phím là khoảng mở rất tự nhiên. Rồi ngón cái nhả Đô4, bước sang Mi4 ngay bên trái ngón 2. Cổ tay xoay nhẹ sang phải ở Fa4, không có nốt nào phải nhảy. Phương án khác nếu vẫn thấy khó: dịch cả bàn tay lên, Fa4 ngón cái, Mi4 ngón 2.</p></div>
+    <div class="tip"><h3>Ô 7–10: Fa2 Đô3 Fa3 / Sol2 Rê3 Sol3 / La2 Mi3 La3 = 5 2 1</h3><p>Rải gốc – quãng 5 – quãng 8 luôn 5-2-1, bàn tay mở đúng một quãng 8. Ô 8, 10: sau La3 (1) ngón cái bước lên Đô4 (cách 2 phím) trong khi ngón 2 ở lại Mi3 — tay mở nhẹ, không dịch.</p></div>
+    <div class="tip"><h3>Ô 11, 12, 13: nốt cao vượt quãng 8 → 5 3 1</h3><p>Mi2 Si2 Sol3, Fa2 Đô3 La3, Sol2 Rê3 Si3 (ô 11 và 13 giống nhau) rộng hơn quãng 8, nên dùng 5-3-1 thay vì 5-2-1: ngón 3 bấm nốt giữa để độ mở chia đều hai bên, ngón cái bước tới nốt cao và bàn tay trôi lên theo. Có pedal, không cần giữ nốt trầm.</p></div>
+    <div class="tip"><h3>Ô 3, 5, 18, 20: Rê5 · La4 · Mi5 = 2 1 3</h3><p>Ở thế Đô5–Sol5, Rê5 ngón 2, rồi ngón cái với xuống La4 (cách Đô5 hai phím — ngón cái là ngón linh hoạt nhất nên đây là động tác dễ), rồi ngón 3 bấm Mi5 và ngón cái trở về Đô5 cho Mi5 Rê5 Đô5 = 3-2-1. Bàn tay đứng yên. Ô 3 và ô 5 nay bấm giống hệt nhau; cuối ô 3 Sol5 ngón 5 cách Rê5 (2) đúng một thế tay nên không phải với.</p></div>
+    <div class="tip"><h3>Đầu ô 6: đổi thế trên nốt Đô5 lặp</h3><p>Ô 5 kết bằng Đô5 ngón 1, ô 6 bấm lại Đô5 bằng ngón 3 (nốt mới, 3 phách) — đổi ngón trên nốt lặp là cách chuyển thế chuẩn. Trong 3 phách đó đặt sẵn ngón cái lên Sol4, ngón 2 lên La4: bàn tay đã ở thế Sol4–Mi5.</p></div>
+    <div class="tip"><h3>Ô 6, 8, 14 → ô sau: "La4. Sol4 | La4 Đô5 Rê5 Mi5" = 2 1 | 2 3 4 5</h3><p>La4 ngón 2, Sol4 ngón cái, rồi La4 đầu ô sau lại ngón 2 — ba nốt, hai ngón, tay đứng yên hoàn toàn. Câu "La4 Đô5 Rê5 Mi5" là 2-3-4-5 liền mạch, "Mi5 Rê5 Rê5 Si4" là 5-4-4-2 (ngón 2 co lên Si4 một phím).</p></div>
+    <div class="tip"><h3>Ô 10 → 11: Si4 Đô5 Đô5 Đô5 Si4 | La4 = 2 3 3 3 2 | 1</h3><p>Ô 10 xoay quanh Si4–Đô5 bằng ngón 2–3. Sang ô 11, La4 bấm <b>ngón cái</b> chứ không phải ngón 2: Si4 (2) → La4 (1) là bước xuống tự nhiên, ngón cái đặt ngay cạnh ngón trỏ, bàn tay nhích lên một phím thành thế La4–Mi5 trong lúc La4 ngân 2 phách. Nếu giữ ngón 2 cho La4 thì phải nhấc ngón 2 từ Si4 sang La4 — chính kiểu lỗi "cùng ngón, khác nốt".</p></div>
+    <div class="tip"><h3>Ô 12: Si4 Đô5 Rê5 Sol4 ⌒ Sol4 Đô5 Si4 = 2 3 4 1 · 3 2</h3><p>Rê5 ngón 4, ngón cái duỗi thêm một phím xuống Sol4 (quãng 5 giữa ngón 1 và 4 — rất thoải mái) và giữ 1½ phách theo dấu nối. Trong lúc Đô5 (3) Si4 (2) đi xuống, ngón cái thu về La4 sẵn cho ô 13.</p></div>
+    <div class="tip"><h3>Ô 13 → 14 / 15: … Rê5 ⌒ Rê5 Đô5 | Đô5</h3><p>Ô 13 kết bằng Đô5 ngón 3; ô 14 bắt đầu cũng Đô5 ngón 3 (nốt lặp, cùng ngón). Ô 14 "La4. Sol4" = 2 1 rồi quay lại ô 7 La4 ngón 2. Lần hai vào ô 15 thì Đô5 bấm ngón cái để chuyển lên điệp khúc.</p></div>
+    <div class="tip"><h3>Đầu ô 15: đổi thế trên nốt Đô5 dài</h3><p>Ô 13 kết bằng Si4 (2) ở thế Sol4–Mi5. Đô5 đầu ô 15 bấm bằng <b>ngón cái</b> (nốt mới, ngân 3 phách) — tay dịch lên thế Đô5–Sol5 ngay lúc đó, nên Mi5 Fa5 Sol5 cuối ô = 3-4-5 tại chỗ, không nhảy ngón. (Ô 14 cùng nốt Đô5 nhưng bấm ngón 3, vì sau đó quay lại ô 7 ở thế Sol4–Mi5.)</p></div>
+    <div class="tip"><h3>Ô 20 → 23: giữ thế Đô5–Sol5</h3><p>Ô 21 Đô5 ngón cái, Đô5 Rê5 Mi5 = 1-2-3; ô 22 La4 ngón cái với xuống, Rê5 ngón 2; ô 23 Rê5 Mi5 Sol5 Mi5 = 2-3-5-3, Mi5 Đô5 Rê5 Mi5 = 3-1-2-3. Không dịch tay.</p></div>
+    <div class="tip"><h3>Ô 24–25: về thế La4–Mi5 để kết</h3><p>La4 trắng bấm ngón cái — bàn tay dịch xuống đúng vào nốt dài này — rồi Rê5 ngón 4, Si4 ngón 2, Si4 Đô5 = 2-3 và Đô5 kết ngân 3 phách bằng ngón 3. Cùng ngón với câu "La4 Rê5. Si4" ở ô 11.</p></div>
+    <div class="tip"><h3>Ô 22 và 24: tay trái thưa</h3><p>Chỉ có hợp âm Fa ở phách 1 và Sol ở phách 3, giữ pedal cho ngân hết hai phách.</p></div>
+  </div>
+  <p class="credit">Âm thanh: <b>Salamander Grand Piano V3</b> — đại dương cầm Yamaha C5 do Alexander Holm thu âm (giấy phép CC BY 3.0), 3 lớp lực đánh, dùng chung cho cả website. Bản nhạc không in số ngón và sắc thái: số ngón và độ to trên trang là gợi ý. Pedal đổi theo hợp âm (mỗi nửa ô). Khi phát cả bài, trang đàn theo đúng thứ tự có dấu quay lại.</p>
+</div>
+
+<script>
+// Ký hiệu: NỐT:độ dài (1 = móc ba, 32 = 1 ô):NGÓN[:t = bắt đầu dấu nối]; ~ = nốt được nối; r = nghỉ; hợp âm: F3+A3+C4:16:5+3+1
+const PICK="r:24 E5:4:3 F5:2:4 G5:2:5:t",
+R1="~G5:8:5 E5:4:3 F5:2:4 G5:2:5:t ~G5:8:5 E5:4:3 F5:2:4 G5:2:5:t",
+R2="~G5:4:5 G5:4:5 E5:4:3 A5:2:5 G5:2:4:t ~G5:4:4 G5:4:4 E5:2:3 D5:2:2 C5:4:1",
+R3="D5:6:2 A4:2:1 E5:2:3 D5:2:2 C5:4:1 D5:4:2 C5:2:1 D5:2:2:t ~D5:2:2 G5:6:5",
+R4="E5:24:3 E5:4:3 F5:2:4 G5:2:5:t",
+R5="D5:6:2 A4:2:1 E5:2:3 D5:2:2 C5:4:1 D5:4:2 E5:4:3 D5:4:2 C5:4:1",
+R6="C5:24:3 A4:6:2 G4:2:1",
+R7="A4:4:2 C5:4:3 D5:4:4 E5:4:5 E5:4:5 D5:4:4 D5:4:4 B4:4:2",
+R8="B4:4:2 C5:4:3 C5:16:3 A4:6:2 G4:2:1",
+R10="B4:4:2 C5:4:3 C5:16:3 C5:4:3 B4:4:2",
+R11="A4:16:1 D5:12:4 B4:4:2",
+R12="B4:4:2 C5:4:3 D5:4:4 G4:4:1:t ~G4:8:1 C5:4:3 B4:4:2",
+R13="A4:4:1 E5:2:5 E5:2:5:t ~E5:8:5 A4:4:1 D5:2:4 D5:2:4:t ~D5:4:4 C5:4:3",
+R14="C5:24:3 A4:6:2 G4:2:1",
+R15="C5:24:1 E5:4:3 F5:2:4 G5:2:5:t",
+R19="E5:24:3 E5:4:3 F5:2:4 G5:2:5",
+R21="C5:16:1 r:4 C5:4:1 D5:4:2 E5:4:3",
+R22="A4:16:1 D5:12:2 D5:4:2",
+R23="D5:4:2 E5:4:3 G5:4:5 E5:4:3 E5:4:3 C5:4:1 D5:4:2 E5:4:3",
+R24="A4:16:1 D5:12:4 B4:4:2",
+R25="B4:4:2 C5:4:3 C5:24:3",
+LREST="r:32",
+F="F3+A3+C4",G="G3+B3+D4",EM="E3+G3+B3",AM="A3+C4+E4",
+LFG=F+":16:5+3+1 "+G+":16:5+3+1", LEA=EM+":16:5+3+1 "+AM+":16:5+3+1",
+LFGq=F+":8:5+3+1 "+F+":8:5+3+1 "+G+":8:5+3+1 "+G+":8:5+3+1",
+LEAq=EM+":8:5+3+1 "+EM+":8:5+3+1 "+AM+":8:5+3+1 "+AM+":8:5+3+1",
+LFGr=F+":8:5+3+1 r:8 "+G+":8:5+3+1 r:8",
+L4="C3:4:5 G3:2:2 C4:2:1:t ~C4:4:1 F4:4:2 E4:8:1 r:8",
+LC="C3:4:5 G3:4:2 C4:4:1 F4:4:2 E4:16:1",
+L7="F2:4:5 C3:4:2 F3:8:1 G2:4:5 D3:4:2 G3:8:1",
+L8="A2:4:5 E3:4:2 A3:4:1 E3:4:2 C4:8:1 r:8",
+L12="E2:4:5 B2:4:3 G3:8:1 A2+C3:16:5+3",
+L13="F2:4:5 C3:4:3 A3:8:1 G2:4:5 D3:4:3 B3:8:1",
+L23="E3:4:5 G3:4:3 C4:8:1 A2:4:5 C3:4:3 A3:8:1";
+const SCORE=[[PICK,LREST],[R1,LFG],[R2,LEA],[R3,LFG],[R4,L4],[R5,LFG],[R6,L4],[R7,L7],[R8,L8],[R7,L7],[R10,L8],[R11,L13],[R12,L12],[R13,L13],[R14,LC],[R15,LC],
+[R1,LFGq],[R2,LEAq],[R3,LFGq],[R19,LC],[R5,LFGq],[R21,LC],[R22,LFGr],[R23,L23],[R24,LFGr],[R25,LC]];
+const BARNAME=function(i){return i===0?'Lấy đà':String(i);};
+const PLAYORDER=[0,1,2,3,4,1,2,5,6,7,8,9,10,11,12,13,14,7,8,9,10,11,12,13,15,16,17,18,19,20,21,22,23,24,25];
+
+// ---- chuyển sang định dạng engine dùng chung (1 đơn vị dữ liệu = móc ba = 3 tick; 1 ô 4/4 = 96 tick) ----
+const R={},L={};SCORE.forEach(function(p,i){R[i+1]=p[0];L[i+1]=p[1];});
+const NBARS=SCORE.length,BPM=75,U16=3,BL=96,BEATU=24,BEATS=4;
+// pedal gợi ý: đổi mỗi nửa ô theo hợp âm tay trái
+const PED={};for(let b=1;b<=NBARS;b++)PED[b]=[[0,48],[48,96]];
+PED[1]=[];
+function bpmAtU(u){return BPM;}
+function dynAtU(u){return 0.56;}
+const DYNTXT={};
+function dynLabelB(b){return 'mp (gợi ý)';}
+var POS={};function setPos(bars,lab){bars.forEach(function(b){POS[b+1]=lab;});}
+setPos([0,1,2,3,4,5,15,16,17,18,19,20,21,22,23],'thế Đô5–Sol5');setPos([6,7,8,9,10,14],'thế Sol4–Mi5');setPos([11,12,13,24,25],'thế La4–Mi5');
+var TAG0={3:'kết 1',4:'kết 1 · quay lại ô 1',5:'kết 2',6:'kết 2',14:'kết 1 · quay lại ô 7',15:'kết 2',25:'hết'},TAG={};Object.keys(TAG0).forEach(function(k){TAG[+k+1]=TAG0[k];});
+const SONG={POS:POS,TAG:TAG,HAIR:{},
+SEQ:PLAYORDER.map(function(i){return i+1;}),            // thứ tự phát có dấu quay lại
+label:function(b){return BARNAME(b-1);},                // ô nội bộ 1 = ô lấy đà
+SECTIONS:[
+    ['Phần A · Đoạn mở đầu','ô lấy đà → 6',0,6,'Tay phải xoay quanh Mi5–Fa5–Sol5 (3-4-5). Tay trái bấm hợp âm trắng: Fa → Sol → Mi thứ → La thứ. Chơi ô 1–2 hai lần: lần 1 vào ô 3–4, lần 2 vào ô 5–6.'],
+    ['Phần B · Lời hát','ô 7 → 15',7,15,'Giai điệu lời hát: ô 7–10 thế Sol4–Mi5 (1 Sol4, 2 La4/Si4, 3 Đô5, 4 Rê5, 5 Mi5), ô 11–13 thế La4–Mi5. Tay trái rải Fa2-Đô3-Fa3 / Sol2-Rê3-Sol3 / La2-Mi3-La3. Chơi ô 7–13 hai lần: lần 1 vào ô 14 rồi quay lại ô 7, lần 2 vào ô 15.'],
+    ['Phần C · Nhắc lại & kết','ô 16 → 25',16,25,'Ô 16–18 giống ô 1–3 nhưng tay trái bấm hợp âm đen (4 cái mỗi ô). Ô 20 giống ô 5. Kết ở Đô5 ngân 3 phách, tay trái Mi4.']
+  ].map(function(s){return [s[0],s[1],s[2]+1,s[3]+1,s[4]];})};
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>

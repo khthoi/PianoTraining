@@ -1,0 +1,21 @@
+/* Phần bổ sung cho website: thanh điều hướng trên trang bài và lưới bài ở trang chủ.
+   Dùng chung biến màu của assets/song.css. */
+.sitenav{max-width:1100px;margin:0 auto 22px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:13.5px}
+.sitenav a{color:var(--muted);text-decoration:none;font-weight:600;padding:4px 0}
+.sitenav a.home{color:var(--rh)}
+.sitenav .pn{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media (hover:hover){.sitenav a:hover{color:var(--ink);text-decoration:underline}}
+.sitenav a:focus-visible,.card:focus-visible{outline:2px solid var(--finger);outline-offset:3px;border-radius:4px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:22px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;color:var(--ink);text-decoration:none;min-height:170px}
+.card .no{font:600 30px "Lora",Georgia,serif;color:var(--finger);line-height:1}
+.card h2{font-size:21px;margin:2px 0 0}
+.card .eyebrow{letter-spacing:.05em;line-height:1.4}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.card .meta span{border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.card .go{font-size:13.5px;font-weight:600;color:var(--rh);margin-top:6px}
+@media (hover:hover){.card:hover{border-color:var(--rh)}.card:hover .go{text-decoration:underline}}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s,transform .15s}}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){.card:hover{transform:translateY(-2px)}}
+@media (max-width:640px){.sitenav{margin-bottom:14px;font-size:13px}.cards{grid-template-columns:1fr;gap:12px}.card{min-height:0}}

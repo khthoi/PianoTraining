@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đông Miên · Piano Training</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/song.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<nav class="sitenav" aria-label="Điều hướng">
+  <a class="home" href="../../index.html">← Tất cả bài nhạc</a>
+  <span class="pn"><a href="../noi-nay-co-anh/index.html" rel="prev">‹ 02 · Nơi Này Có Anh</a><a href="../lan-dinh-tu/index.html" rel="next">04 · Lan Đình Tự ›</a></span>
+</nav>
+
+<div class="wrap">
+  <div class="eyebrow">Đào Cửu (桃玖) &amp; CMJ · bản piano: Nguyen Hoang Minh</div>
+  <h1>Đông Miên (冬眠) — nốt, ngón tay và nghe cả bài</h1>
+  <p class="lede">Mọi nốt gọi bằng tên Việt kèm số quãng tám, <b>Đô4 = Đô giữa</b>. Bấm <b>▶ Phát cả bài</b> để nghe bằng tiếng piano thu âm thật — có pedal, sắc thái to nhỏ và đoạn chậm dần cuối bài đúng như bản nhạc; phím đang đàn sáng lên kèm số ngón. Bấm một nốt trong bảng để nghe riêng nốt đó.</p>
+  <div class="facts">
+    <span><b>Giọng:</b> Đô trưởng — hầu hết phím trắng; phím đen chỉ có <b>Si♭</b> và <b>La♭</b> ở vài ô</span>
+    <span><b>Nhịp:</b> 4/4</span>
+    <span><b>Tốc độ:</b> ♩ = 65</span>
+    <span><b>Cấu trúc:</b> A (ô 1–9) → B (10–17) → C (18–25) → D (26–37), đàn thẳng một lượt, không có dấu quay lại</span>
+  </div>
+
+  <div class="kb-box" id="kbbox">
+    <div class="player">
+      <div class="grp">
+        <button class="btn pri" id="bPlay" type="button">▶ Phát cả bài</button>
+        <button class="btn" id="bFrom" type="button" title="Phát từ ô đang chọn trong bảng">▶ Từ ô <span id="fromN">1</span></button>
+        <button class="btn" id="bStop" type="button" disabled>■ Dừng</button>
+      </div>
+      <span class="sep2"></span>
+      <div class="grp opts">
+        <label class="chk" for="tempo">Tốc độ
+          <select id="tempo"><option value="40">40 – tập chậm</option><option value="52">52</option><option value="65" selected>65 – gốc</option></select></label>
+        <label class="chk" for="hR"><input type="checkbox" id="hR" checked>Tay phải</label>
+        <label class="chk" for="hL"><input type="checkbox" id="hL" checked>Tay trái</label>
+        <label class="chk" for="ped"><input type="checkbox" id="ped" checked>Pedal</label>
+        <label class="chk" for="met"><input type="checkbox" id="met">Đếm nhịp</label>
+        <label class="chk" for="fol"><input type="checkbox" id="fol" checked>Tự cuộn bảng</label>
+      </div>
+    </div>
+    <div class="kbscroll" id="kbscroll"><svg id="kb" viewBox="0 0 980 190" role="img" aria-label="Bàn phím piano từ Rê2 đến Sol6"></svg></div>
+    <div class="status" aria-live="polite">
+      <span>Ô <b id="sBar">–</b>/37 · phách <b id="sBeat">–</b></span>
+      <span class="pill" id="sPed">PEDAL</span>
+      <span id="sDyn"></span>
+      <span class="prog"><i id="sProg"></i></span>
+      <span class="loading" id="sLoad"></span>
+    </div>
+  </div>
+
+  <h2>Cách đọc bảng</h2>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--rh-soft);border:1px solid var(--rh)"></i>Tay phải (khoá Sol)</span>
+    <span><i class="sw" style="background:var(--lh-soft);border:1px solid var(--lh)"></i>Tay trái (khoá Fa)</span>
+    <span><span class="fg given">3</span> số ngón <b>in sẵn</b> trên bản nhạc</span>
+    <span><span class="fg">3</span> số ngón gợi ý thêm (cùng cách đặt tay với số in sẵn)</span>
+    <span><span class="note r">Đô5+Sol5</span> hai nốt bấm cùng lúc</span>
+    <span><span class="note r tied">Mi6</span> nốt nối — giữ phím, không bấm lại</span>
+    <span><b class="sep">·</b> = sang phách mới</span>
+  </div>
+  <p>Trường độ ghi bằng chữ nhỏ: <em>tròn</em> = 4 phách, <em>trắng chấm</em> = 3, <em>trắng</em> = 2, <em>đen chấm</em> = 1½, <em>đen</em> = 1, <em>móc đơn</em> = ½, <em>móc kép</em> = ¼ phách. Ô nhịp có nút ▶ để nghe riêng ô đó; bấm số ô để sáng tất cả phím của ô.</p>
+
+  <h2>Ký hiệu đáng chú ý trong bản này</h2>
+  <div class="glos">
+    <div class="gl"><span class="sym">8 - - - - ┐</span><b>Đàn cao lên một quãng tám (8va)</b><p>Ô 1–5 và ô 33–37: nốt viết trên khuông nhưng phải đàn cao hơn 8 phím trắng. Bảng và bàn phím ở trang này <b>đã ghi sẵn nốt thật</b> (ví dụ viết Rê5 → đàn Rê6). Ở ô 5 chỉ nốt Mi đầu ô là 8va; ô 33 bắt đầu 8va từ nốt Sol sau dấu lặng.</p></div>
+    <div class="gl"><span class="sym">Ped. ___|</span><b>Pedal vang</b><p>Phần A và D đổi pedal <b>mỗi nửa ô</b> (phách 1 và phách 3); phần B và C đổi <b>mỗi ô</b>. Ô 1 và nửa sau ô 25 không pedal để câu lấy đà nghe gọn. Cách đổi: nhấc chân lên đúng lúc bấm nốt mới rồi đạp xuống ngay.</p></div>
+    <div class="gl"><span class="sym"><i>p · mp · mf</i></span><b>Sắc thái to nhỏ</b><p><i>p</i> (nhẹ) từ đầu bài, <i>mp</i> (vừa nhẹ) ở ô 18, <i>mf</i> (vừa to) ở ô 30, rồi về <i>p</i> ở ô 34.</p></div>
+    <div class="gl"><span class="sym">&lt; &gt;</span><b>To dần / nhỏ dần</b><p>Ô 24 to dần rồi nhỏ dần; ô 29 to dần để vào <i>mf</i>; ô 33 nhỏ dần về <i>p</i>.</p></div>
+    <div class="gl"><span class="sym"><i>rit.</i> - - - -</span><b>Chậm dần</b><p>Từ ô 34 đến hết bài, chậm dần đều. Trình phát mô phỏng từ ♩=65 xuống khoảng ♩=48 ở nốt cuối.</p></div>
+    <div class="gl"><span class="sym">♭</span><b>Dấu giáng bất thường</b><p>Si♭ (ô 5, 12, 20, 29 tay trái) và La♭ (ô 14, 22 cả hai tay). Dấu ♭ có hiệu lực đến hết ô, chỉ với nốt cùng quãng tám.</p></div>
+    <div class="gl"><span class="sym">B · C</span><b>GIẢM TẢI (KHÔNG BẮT BUỘC)</b><p>Phần B (ô 10–17) và C (ô 18–25) là đoạn soạn đơn giản hơn — người soạn ghi chú là không bắt buộc. Mới tập có thể bỏ qua, đàn từ ô 9 nối thẳng sang ô 26.</p></div>
+    <div class="gl"><span class="sym">⁀</span><b>Dấu nối qua phách / qua ô</b><p>Nhiều chỗ nốt móc kép nối sang phách sau (Mi6⁀Mi6 ô 2…), và nối qua vạch nhịp ở ô 16→17 (Sol4), 24→25 (Đô5). Bấm một lần, giữ đủ tổng độ dài.</p></div>
+  </div>
+
+  <div id="sections"></div>
+
+  <h2>Lưu ý khi tập</h2>
+  <div class="tips">
+    <div class="tip"><h3>Câu lấy đà Sol – Sol – Đô (ô 1, 5, 25, 33)</h3><p>Ngón cái bấm Sol thấp, ngón 5 bấm Sol cao (cách một quãng tám), ngón 2 bấm Đô — bàn tay mở đúng một quãng tám rồi thu lại. Sau đó Rê (3) Mi (4) đúng như số in sẵn ở ô 2.</p></div>
+    <div class="tip"><h3>Mi – Mi móc kép (ô 2, 3, 6, 7…)</h3><p>Hai nốt Mi liền nhau cùng ngón 4, nốt thứ hai nối sang phách sau. Nhấc ngón nhẹ giữa hai nốt cho rõ tiếng, rồi giữ — không bấm lại ở phách 2.</p></div>
+    <div class="tip"><h3>Ô 3, 7: Si thấp bằng ngón cái</h3><p>Sau Mi (4), ngón cái luồn xuống Si, rồi Đô (2) ngân 1½ phách, Mi (3) Fa (4) móc kép dẫn lên Sol (5) đầu ô sau — đúng số in sẵn.</p></div>
+    <div class="tip"><h3>Ô 8, 32, 36: ngón 2 vắt qua ngón cái</h3><p>Sol Fa Mi Đô = 5 4 3 1, rồi Si bằng ngón 2 vắt qua ngón cái (đi xuống), Rê ngón 4, sang ô sau Đô ngón 3.</p></div>
+    <div class="tip"><h3>Tay trái: 5 – 2 – 1 rồi về 5</h3><p>Mẫu rải 4 nốt kiểu Đô3 Sol3 Fa4 Sol3: ngón 5 nốt trầm, ngón 2 nốt quãng 5, ngón cái nốt cao, rồi <b>ngón 5 quay về</b> nốt thứ hai — đúng như số in sẵn ở ô 9. Khi nốt cao chỉ cách 3 phím (ô 3, 4, 7, 8) thì về bằng ngón 2.</p></div>
+    <div class="tip"><h3>Ô 5, 29: hợp âm Sol – Si♭ – Mi</h3><p>Sau Đô3 Sol3 Đô4 Rê4 (5 2 1 2 — ngón 2 vắt qua ngón cái lên Rê), bấm cùng lúc Sol3 (5) Si♭3 (3) Mi4 (1). Si♭ là phím đen bên trái Si.</p></div>
+    <div class="tip"><h3>Phần C: ngón cái làm trụ ở Đô5</h3><p>Ô 18–23 tay phải có hai nốt cùng lúc; nốt dưới gần như luôn là Đô5. Giữ ngón cái (ô 18 đổi sang ngón 2 như số in sẵn) làm trụ, các ngón trên đàn giai điệu.</p></div>
+    <div class="tip"><h3>Ô 14, 22: La♭</h3><p>La♭ là phím đen giữa Sol và La. Ô 22 ngón 4 bấm La♭5 rồi trượt xuống Sol5 cũng bằng ngón 4 (như số in sẵn) — trượt từ phím đen xuống phím trắng rất tự nhiên.</p></div>
+  </div>
+  <p class="credit">Âm thanh: <b>Salamander Grand Piano V3</b> — đại dương cầm Yamaha C5 do Alexander Holm thu âm (giấy phép CC BY 3.0), 3 lớp lực đánh, dùng chung cho cả website. Số ngón có viền là số in sẵn trên bản nhạc của Nguyen Hoang Minh; số còn lại là gợi ý theo cùng thế tay.</p>
+</div>
+
+<script>
+// ===== Dữ liệu bản nhạc =====
+// Đơn vị thời gian: 1 = móc kép (1/4 phách); 1 ô = 16.
+// Cú pháp: NỐT:độ_dài:NGÓN   (* = số ngón in sẵn trên bản nhạc)
+//   hợp âm: C5+G5:2:1+5   ·  :t = bắt đầu dấu nối  ·  ~ = nốt được nối (giữ, không bấm lại)  ·  r = lặng
+// Cao độ đã ghi theo âm THẬT (đoạn 8va đã được nâng lên một quãng tám).
+const R={},L={};
+R[1]="r:8 r:2 G5:2:1 G6:2:5 C6:2:2";
+R[2]="D6:2:3* E6:1:4* E6:1:4:t ~E6:2:4 C6:2:2 D6:8:3";
+R[3]="D6:2:3 E6:1:4 E6:1:4:t ~E6:2:4 B5:2:1 C6:6:2 E6:1:3* F6:1:4";
+R[4]="G6:4:5* F6:2:4 C6:2:1 C6:4:1* D6:4:2";
+R[5]="E6:8:3* r:2 G4:2:1 G5:2:5 C5:2:2";
+R[6]="D5:2:3 E5:1:4 E5:1:4:t ~E5:2:4 C5:2:2 D5:2:3 G4:2:1 G5:2:5 C5:2:2";
+R[7]="D5:2:3 E5:1:4 E5:1:4:t ~E5:2:4 B4:2:1 C5:6:2 E5:1:3 F5:1:4";
+R[8]="G5:2:5 F5:2:4 E5:2:3 C5:2:1* B4:4:2* D5:4:4*";
+R[9]="C5:8:3* r:8";
+R[10]="r:2 G4:2:3* G4:2:3 G4:1:3 G4:1:3:t ~G4:2:3 F4:2:2 E4:2:1 F4:2:2";
+R[11]="G4:8:3 r:8";
+R[12]="r:2 G4:2:2* G4:2:2 G4:1:2 C5:1:5:t ~C5:2:5 G4:2:2 G4:2:2 F4:2:1";
+R[13]="F4:8:1 r:8";
+R[14]="r:2 F4:2:1* F4:2:1 F4:1:1 Ab4:1:3*:t ~Ab4:2:3 G4:2:2 G4:2:2 F4:2:1";
+R[15]="E4:6:2* C5:2:5*:t ~C5:8:5";
+R[16]="r:2 D4:2:2* D4:2:2 E4:2:3 F4:2:4 E4:2:3 F4:2:4 G4:2:5:t";
+R[17]="~G4:2:5 D4:2:1:t ~D4:12:1";
+R[18]="r:2 C5+G5:2:1*+5* C5+G5:2:1+5 C5+G5:1:1+5 C5+G5:1:2*+5*:t ~C5+G5:2:2+5 C5+F5:2:2+4 C5+E5:2:2+3 C5+F5:2:2+4";
+R[19]="B4+G5:8:1+5 r:8";
+R[20]="r:2 C5+G5:2:1*+3* C5+G5:2:1+3 C5+G5:1:1+3 C5+C6:1:1+5*:t ~C5+C6:2:1+5 C5+G5:2:1+3* C5+G5:2:1+4* C5+F5:2:1+3*";
+R[21]="C5+F5:8:1+4 r:8";
+R[22]="r:2 C5+F5:2:1*+2* C5+F5:2:1+2 C5+F5:1:1+2 C5+Ab5:1:1+4*:t ~C5+Ab5:2:1+4 C5+G5:2:1+4* C5+G5:2:1+4 C5+F5:2:1+3";
+R[23]="C5+E5:6:1+2 C5+C6:2:1+5:t ~C5+C6:8:1+5";
+R[24]="r:2 D5:2:2* D5:2:2 E5:1:3 F5:1:4:t ~F5:2:4 E5:2:3 D5:2:2 C5:2:1:t";
+R[25]="~C5:2:1 C5:2:1:t ~C5:4:1 r:2 G4:2:1 G5:2:5 C5:2:2";
+R[26]=R[6];
+R[27]="D5:2:3 E5:1:4 E5:1:4:t ~E5:2:4 B4:2:1 C5:2:2 G4:2:1 G5:2:5 C5:2:2";
+R[28]="D5:2:3 E5:1:4 E5:1:4:t ~E5:2:4 C5:2:2 D5:2:3 C5:2:1 D5:4:2";
+R[29]="E5:6:3 F5:2:4 G5:2:5 G4:2:1 G5:2:5 C5:2:2";
+R[30]=R[6]; R[31]=R[7]; R[32]=R[8].replace(/\*/g,'');
+R[33]="C5:8:3 r:2 G5:2:1 G6:2:5 C6:2:2";
+R[34]=R[2].replace(/\*/g,''); R[35]=R[3].replace(/\*/g,'');
+R[36]="G6:2:5 F6:2:4 E6:2:3 C6:2:1 B5:4:2 D6:4:4";
+R[37]="C6:16:3";
+
+L[1]="r:16";
+L[2]="F3:2:5 C4:2:2 A4:4:1 F3:2:5 C4:2:2 B4:2:1 C4:2:5";
+L[3]="E3:2:5 B3:2:2 G4:4:1 A3:2:5 E4:2:2 G4:2:1 E4:2:2";
+L[4]="D3:2:5 A3:2:2 C4:4:1 G3:2:5 D4:2:2 F4:2:1 D4:2:2";
+L[5]="C3:2:5* G3:2:2* C4:2:1* D4:2:2* G3+Bb3+E4:8:5*+3*+1*";
+L[6]="F2:2:5 C3:2:2 A3:2:1 C3:2:2 F2:2:5 D3:2:2 B3:2:1 D3:2:2";
+L[7]="E2:2:5 B2:2:2 G3:2:1 B2:2:2 A2:2:5 E3:2:2 G3:2:1 E3:2:2";
+L[8]="D3:2:5 A3:2:2 C4:2:1 A3:2:2 G2:2:5 D3:2:2 F3:2:1 D3:2:2";
+L[9]="C3:2:5* G3:2:2* F4:2:1* G3:2:5* E4:8:1*";
+L[10]="C3:2:5 G3:2:2 E4:2:1 G3:2:5 D4:2:1 G3:2:5 C4:2:2 G3:2:5";
+L[11]="B2:2:5 G3:2:2 D4:2:1 G3:2:5 C4:2:1 G3:2:5 B3:2:2 G3:2:5";
+L[12]="Bb2:2:5 G3:2:2 D4:2:1 G3:2:5 C4:2:1 G3:2:5 Bb3:2:2 G3:2:5";
+L[13]="A2:2:5 F3:2:2 C4:2:1 F3:2:5 A3:2:3 F3:2:5 C4:2:1 F3:2:5";
+L[14]="Ab2:2:5 F3:2:2 C4:2:1 F3:2:5 Ab3:2:3 F3:2:5 C4:2:1 F3:2:5";
+L[15]="G2:2:5 E3:2:2 C4:2:1 E3:2:5 A3:2:2 E3:2:5 C4:2:1 E3:2:5";
+L[16]="D2:2:5 A2:2:2 F3:2:1 A2:2:5 E3:2:1 A2:2:5 D3:2:2 A2:2:5";
+L[17]="G2:2:5 D3:2:2 C4:2:1 D3:2:5 B3:2:1 D3:2:5 G3:2:2 D3:2:5";
+L[18]=L[10]; L[19]=L[11]; L[20]=L[12]; L[21]=L[13]; L[22]=L[14]; L[23]=L[15];
+L[24]="D2:2:5 A2:2:2 F3:2:1 A2:2:2 G2:2:5 D3:2:2 F3:2:1 D3:2:2";
+L[25]="C3:2:5 G3:2:2 F4:2:1 G3:2:5 E4:8:1";
+L[26]=L[6]; L[27]=L[7]; L[28]=L[8]; L[29]=L[5].replace(/\*/g,''); L[30]=L[6]; L[31]=L[7]; L[32]=L[8];
+L[33]=L[9].replace(/\*/g,''); L[34]=L[2]; L[35]=L[3]; L[36]=L[4]; L[37]=L[9].replace(/\*/g,'');
+const NBARS=37;
+// Pedal: các đoạn [bắt đầu, kết thúc] tính theo đơn vị trong ô
+const PED={}; for(let b=1;b<=NBARS;b++){PED[b]=(b>=10&&b<=23)?[[0,16]]:[[0,8],[8,16]];}
+PED[1]=[]; PED[25]=[[0,8]];
+// 8va (đánh cao lên một quãng tám) — để ghi chú
+const OTTAVA={1:'8va',2:'8va',3:'8va',4:'8va',5:'8va (chỉ nốt Mi đầu ô)',33:'8va từ nốt Sol',34:'8va',35:'8va',36:'8va',37:'8va'};
+const DYN={1:'p',18:'mp',30:'mf',34:'p · rit.'};
+const HAIR={24:'< >',29:'<',33:'>'};
+const BPM=65,U16=6,BL=96,BEATU=24,BEATS=4;
+for(const b in PED)PED[b]=PED[b].map(function(r){return [r[0]*U16,r[1]*U16];});
+// tốc độ: ♩=65, chậm dần từ ô 34 tới ô 37 (u tính theo móc kép như bản gốc)
+function bpmAtU(U){var u=U/U16,s34=33*16,s37=36*16;if(u<s34)return 65;if(u<s37)return 65-(65-50)*(u-s34)/(s37-s34);return 48;}
+function dynAtU(U){var u=U/U16,b=Math.floor(u/16)+1,x=u-(b-1)*16;
+  var base=b>=34?0.42:b>=30?0.74:b>=18?0.56:0.44;
+  if(b===24){base+= x<8? 0.14*x/8 : 0.14*(16-x)/8;}
+  if(b===29){base=0.56+(0.74-0.56)*x/16;}
+  if(b===33){base=0.74-(0.74-0.42)*x/16;}
+  return base;}
+const DYNTXT=DYN;
+function dynLabelB(b){var d='';for(var k in DYN){if(+k<=b)d=DYN[k];}return d.replace(' · rit.','')+(b>=34?' · rit.':'')+(HAIR[b]?'  '+HAIR[b]:'');}
+const SONG={POS:{1:'mở đầu · 8va',2:'8va',3:'8va',4:'8va',5:'8va nốt đầu',33:'8va từ nốt Sol',34:'8va',35:'8va',36:'8va',37:'8va · kết'},
+HAIR:HAIR,NAT:null,TAIL:0,
+SECTIONS:[
+ ['A · Giai điệu chính','ô 1 → 9 · p',1,9,'Câu hát vang lên hai lần: lần đầu cao một quãng tám (8va, ô 1–5), lần sau ở giọng thường (ô 5–9). Tay trái rải hợp âm, đổi pedal mỗi nửa ô.'],
+ ['B · Giảm tải (không bắt buộc)','ô 10 → 17',10,17,'Đoạn soạn đơn giản: tay phải đàn giai điệu quanh Sol4, tay trái rải đều móc đơn. Đổi pedal mỗi ô.'],
+ ['C · Giảm tải (không bắt buộc)','ô 18 → 25 · mp',18,25,'Giai điệu đoạn B nhắc lại cao một quãng tám, có thêm Đô5 bên dưới thành hai nốt. Ô 24–25 dẫn trở lại chủ đề.'],
+ ['D · Nhắc lại & kết','ô 26 → 37 · mf → p rit.',26,37,'Chủ đề trở lại, to dần lên mf ở ô 30, rồi ô 33 nhỏ dần, lên 8va và chậm dần đến hết.']]};
+</script>
+<script src="../../assets/engine.js"></script>
+</body>
+</html>

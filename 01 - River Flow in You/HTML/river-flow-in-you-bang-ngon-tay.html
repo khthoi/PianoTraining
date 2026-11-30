@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Flow – Bản tập piano</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F7F6F2; --paper:#FFFFFF; --ink:#1F1D1A; --muted:#6B665E; --line:#DCD8CF;
+  --rh:#1E6F6A; --rh-soft:#DCEFEC; --lh:#7B3F66; --lh-soft:#F0DFEA;
+  --finger:#B8790E; --finger-soft:#FBEBC9; --key-w:#FFFDF8; --key-b:#2A2723; --key-hi:#FFD36B; --mid:#E9F3F2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#191A1C; --paper:#222326; --ink:#EDEAE3; --muted:#A39E95; --line:#3A3B3F;
+    --rh:#5FC3BB; --rh-soft:#1E3D3B; --lh:#D993BF; --lh-soft:#3F2638;
+    --finger:#E8B34C; --finger-soft:#3E3116; --key-w:#F1EEE6; --key-b:#0E0E10; --key-hi:#FFC94A; --mid:#A9D9D3;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191A1C; --paper:#222326; --ink:#EDEAE3; --muted:#A39E95; --line:#3A3B3F;
+  --rh:#5FC3BB; --rh-soft:#1E3D3B; --lh:#D993BF; --lh-soft:#3F2638;
+  --finger:#E8B34C; --finger-soft:#3E3116; --key-w:#F1EEE6; --key-b:#0E0E10; --key-hi:#FFC94A; --mid:#A9D9D3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.55;padding-block:32px 64px;padding-inline:clamp(16px,4vw,48px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:"Lora",Georgia,serif;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.15}
+h2{font-size:22px;font-weight:600;margin-top:48px;margin-bottom:6px}
+h3{font-size:17px;font-weight:600;margin-top:20px}
+p{max-width:68ch;margin:8px 0}
+.lede{color:var(--muted);font-size:16px;max-width:70ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14px}
+.facts span b{font-weight:600}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0 6px;font-size:14px;align-items:center}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.kb-box{position:sticky;top:0;z-index:5;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px;overflow-x:auto}
+.kb-box svg{display:block;min-width:760px;width:100%;height:auto;max-height:180px}
+.kb-hint{font-size:13px;color:var(--muted);margin-top:10px}
+.key-w{fill:var(--key-w);stroke:#8E877B;stroke-width:1;cursor:pointer}
+.key-b{fill:var(--key-b);stroke:#000;stroke-width:1;cursor:pointer}
+.key-w.mid{fill:var(--mid)}
+.key.hi .key-w,.key.hi .key-b{fill:var(--key-hi);stroke:#8A6410}
+.klab{font-family:"Be Vietnam Pro",sans-serif;font-size:11px;fill:#3A3630;text-anchor:middle;pointer-events:none}
+.klab.b{fill:#F3EEE2;font-size:8.5px;font-weight:600}
+.key.hi .klab,.key.hi .klab.b{fill:#1F1D1A}
+.klab.sub{font-size:9px;fill:#7A746B}
+.kfg{pointer-events:none}
+.kfg circle{fill:#1F1D1A;stroke:var(--key-hi);stroke-width:2}
+.kfg text{fill:#FFD36B;font:700 12px "Be Vietnam Pro",sans-serif;text-anchor:middle}
+.note{display:inline-block;padding:1px 7px;border-radius:5px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;border:1px solid transparent;line-height:1.35;white-space:nowrap}
+.note.r{background:var(--rh-soft);color:var(--rh)}
+.note.l{background:var(--lh-soft);color:var(--lh)}
+.note.tied{opacity:.6;border-style:dashed;border-color:currentColor}
+@media (hover:hover){.note:hover{border-color:currentColor;border-style:solid}}
+.note.on{opacity:1;border-style:solid}
+.note.r.on{background:var(--rh);color:#fff;border-color:var(--rh)}
+.note.l.on{background:var(--lh);color:#fff;border-color:var(--lh)}
+.fg{display:inline-block;min-width:20px;text-align:center;padding:0 5px;border-radius:5px;background:var(--finger-soft);color:var(--finger);font-weight:700;font-variant-numeric:tabular-nums}
+.fg.tied{background:transparent;outline:1px dashed var(--finger)}
+.fg.on,.fg.tied.on{background:var(--finger);color:#fff;outline:0}
+.rest{color:var(--muted);font-style:italic}
+.plus{color:var(--muted);margin:0 3px}
+.seq{display:inline-flex;flex-wrap:wrap;gap:4px 5px;align-items:center}
+.sep{color:var(--muted);margin:0 3px;font-weight:700}
+.dur{color:var(--muted);font-size:12.5px;display:block;margin-top:3px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+.tbl{overflow-x:auto;margin-top:12px;border-radius:10px}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.bar{font-family:"Lora",serif;font-weight:600;font-size:17px;white-space:nowrap;width:70px;cursor:pointer;user-select:none}
+td.bar:hover{color:var(--finger)}
+td.bar small{display:block;font-family:"Be Vietnam Pro",sans-serif;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+th.rh,td.rh-h{border-left:3px solid var(--rh)}
+th.lh,td.lh-h{border-left:3px solid var(--lh)}
+td.rh-h{min-width:300px}
+td.lh-h{min-width:180px}
+td.fgc{min-width:110px}
+tr.on td{background:var(--finger-soft)}
+tr.on td.bar{color:var(--finger)}
+.kb-hint b{color:var(--ink)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.tip{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tip h3{margin-top:0;font-size:15px}
+.tip p{font-size:14px;margin:6px 0 0}
+.namebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.nb{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+.nb b{font-family:"Lora",serif;font-size:16px}
+@media (prefers-reduced-motion:no-preference){.key-w,.key-b{transition:fill .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Bản piano dễ · Yiruma</div>
+  <h1>River Flow in You — nốt và ngón tay từng ô nhịp</h1>
+  <p class="lede">Mọi nốt được gọi bằng tên Việt (Đô, Rê, Mi, Fa, Sol, La, Si) kèm số quãng tám. <b>Đô4 = Đô giữa</b>. Bấm vào bất kỳ nốt nào trong bảng, phím tương ứng sẽ sáng lên trên hình đàn kèm số ngón (và phát ra tiếng). Bấm vào số ô nhịp để sáng tất cả phím của ô đó.</p>
+  <div class="facts">
+    <span><b>Giọng:</b> La trưởng — 3 dấu thăng: mọi nốt <b>Fa, Đô, Sol</b> đều là <b>Fa♯, Đô♯, Sol♯</b> (phím đen bên phải)</span>
+    <span><b>Nhịp:</b> 4/4 (4 phách một ô)</span>
+    <span><b>Tốc độ:</b> ♩ = 60</span>
+    <span><b>Cấu trúc:</b> Mở đầu (ô 1–4) → Giai điệu (5–12) → Cao trào (13–20) → Nhắc lại giai điệu & kết (21–32)</span>
+  </div>
+
+  <h2>Bàn phím: các phím dùng trong bài</h2>
+  <p>Hình gồm 26 phím trắng, từ La2 (trầm nhất bài, tay trái) đến Mi6 (cao nhất bài, tay phải). Phím xanh nhạt là Đô giữa. Phím đen chỉ ghi tên khi bài có dùng.</p>
+  <div class="kb-box">
+    <svg id="kb" viewBox="0 0 904 190" role="img" aria-label="Sơ đồ bàn phím piano từ La2 đến Mi6"></svg>
+    <div class="kb-hint">Số quãng tám đổi tại mỗi nốt Đô: từ Đô4 (Đô giữa) đến Si4 là quãng 4, từ Đô5 đến Si5 là quãng 5. Nốt có ♯ là phím đen <em>bên phải</em> phím trắng cùng tên. Vòng tròn trên phím = số ngón (bấm số ô nhịp: phím dùng nhiều ngón sẽ ghi 4/5). Bấm lại nốt đang sáng, bấm ra ngoài bảng hoặc nhấn Esc để tắt.</div>
+  </div>
+
+  <div class="namebox">
+    <div class="nb"><b>Fa♯3 / Fa♯5</b><br>phím đen giữa Fa và Sol</div>
+    <div class="nb"><b>Sol♯3 / Sol♯4 / Sol♯5</b><br>phím đen giữa Sol và La</div>
+    <div class="nb"><b>Đô♯3 … Đô♯6</b><br>phím đen ngay bên phải Đô</div>
+    <div class="nb"><b>La5</b><br>nốt chủ đạo của bài — tay phải về đây liên tục</div>
+  </div>
+
+  <h2>Cách đọc bảng</h2>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--rh-soft);border:1px solid var(--rh)"></i>Tay phải (khoá Sol)</span>
+    <span><i class="sw" style="background:var(--lh-soft);border:1px solid var(--lh)"></i>Tay trái (khoá Fa)</span>
+    <span><span class="fg">3</span> ngón tay: 1 cái · 2 trỏ · 3 giữa · 4 áp út · 5 út</span>
+    <span><span class="note r tied">La5</span> <span class="fg tied">5</span> nốt nối — giữ phím, không bấm lại</span>
+    <span><b class="sep">·</b> = sang phách mới</span>
+  </div>
+  <p>Trường độ ghi bằng chữ nhỏ: <em>tròn</em> = 4 phách, <em>trắng chấm</em> = 3, <em>trắng</em> = 2, <em>đen chấm</em> = 1½, <em>đen</em> = 1, <em>móc đơn</em> = ½, <em>móc kép</em> = ¼, <em>móc ba</em> = ⅛ phách. Bản nhạc gốc không in số ngón — ngón trong bảng là ngón gợi ý theo cách bấm chuẩn.</p>
+
+  <h2>Bốn thế tay của tay phải</h2>
+  <p>Cả bài tay phải chỉ dùng bốn thế tay. Đặt tay đúng thế rồi hầu như ngón nào nốt nấy, không phải nghĩ. Cột "Ô nhịp" trong bảng ghi thế tay của từng ô.</p>
+  <div class="namebox">
+    <div class="nb"><b>Thế Rê5–La5</b> · ô 1–4<br>1 Rê5 · 2 Mi5 · 3 Fa♯5 · 4 Sol♯5 · 5 La5</div>
+    <div class="nb"><b>Quãng 8 mở</b> · ô 5, 9, 22, 26<br>1 La4 · 2 Rê5 · 3 Mi5 · 4 Sol♯5 · 5 La5 — ngón 5 giữ La5, ngón cái với xuống La4</div>
+    <div class="nb"><b>Thế La4–Mi5</b> · ô 6–8, 11–12, 23–25, 28–29<br>1 La4 · 2 Si4 · 3 Đô♯5 · 4 Rê5 · 5 Mi5</div>
+    <div class="nb"><b>Thế Mi5–Si5</b> · ô 13–19<br>1 Mi5 · 2 Fa♯5 · 3 Sol♯5 · 4 La5 · 5 Si5 — đoạn chạy gam lên Mi6 luồn ngón cái rồi về lại thế này</div>
+  </div>
+  <div id="sections"></div>
+
+  <h2>Lưu ý khi tập</h2>
+  <div class="tips">
+    <div class="tip"><h3>Tay trái: một thế tay cả bài</h3><p>5 Rê3 · 4 Mi3 · 3 Fa♯3 · 2 Sol♯3 · 1 La3, không dịch tay. Chỉ ô 30 dịch xuống: 3 Đô♯3, 5 La2.</p></div>
+    <div class="tip"><h3>Ô 5, 9, 22, 26: quãng 8 mở</h3><p>Ngón 5 và 4 lo La5–Sol♯5 ở trên, ngón cái bấm La4 ở dưới, 2–3 lo Rê5–Mi5 ở giữa. Bàn tay mở sẵn cỡ quãng 8, cổ tay xoay nhẹ trái–phải chứ không nhảy. Tay nhỏ chưa với được thì thả La5 sớm, xoay cổ tay đưa ngón cái xuống.</p></div>
+    <div class="tip"><h3>Ô 6 → 7 và ô 23 → 24</h3><p>Si4 (2) – La4 (1) – Sol♯4 (2 vắt qua ngón cái lên phím đen) – rồi La4 (1) đầu ô sau. Ngón cái đứng yên trên La4, chỉ ngón 2 vắt qua rồi rút về.</p></div>
+    <div class="tip"><h3>Ô 10 → 11 và ô 27 → 28</h3><p>Đi lên 1-2-3 (Đô♯5 Rê5 Mi5), nhảy tay lên Đô♯6 (5), xuống 4-5-4-3-2, rồi La5 đầu ô 11 bằng ngón 3. La5 ngân 1½ phách — đủ thời gian hạ tay về thế La4–Mi5 để ngón cái bấm La4 tiếp theo.</p></div>
+    <div class="tip"><h3>Ô 12 → 13: nhảy lên thế Mi5–Si5</h3><p>Sau Si4 (2) nhảy tay lên: La5 (4) Si5 (5) La5 (4) Sol♯5 (3). Từ đây đến ô 19 tay đậu ở thế Mi5–Si5, ngón cái luôn trên Mi5.</p></div>
+    <div class="tip"><h3>Chạy gam La5 → Mi6 (ô 14, 16, 18, 20)</h3><p>Từ Sol♯5 (3) luồn ngón cái sang La5, đi lên 1-2-3-4-5 tới Mi6, xuống 3-2-1, rồi ngón 3 bắt chéo qua ngón cái xuống Sol♯5 — tay tự về đúng thế Mi5–Si5. Tập chậm ở tốc độ 30 trước.</p></div>
+    <div class="tip"><h3>Ô 29–30: kết bài</h3><p>Mi5 Đô♯5 Rê5 Đô♯5 Si4 Sol♯4 = 5-3-4-3-2-1 (thế La4–Mi5). Ngón cái đang trên phím đen Sol♯4 nên ngón 4 bắt chéo qua xuống Mi4 rất nhẹ, rồi 3-2-1 cho Đô♯4 Si3 La3 — nốt cuối rơi đúng ngón cái.</p></div>
+  </div>
+</div>
+
+<script>
+const A1="A5:4:5 G#5:4:4 A5:4:5 G#5:4:4 A5:4:5 E5:4:2 A5:4:5 D5:4:1:t",
+A2="~D5:24:1 r:4 A4:2:1 C#5:2:3",
+A5="A5:4:5 G#5:2:4 A5:2:5:t ~A5:2:5 A4:2:1 G#5:2:4 A5:2:5:t ~A5:2:5 A4:2:1 E5:2:3 A5:2:5:t ~A5:2:5 A4:2:1 D5:2:2 A4:2:1",
+A6="C#5:4:3 D5:4:4 E5:4:5 C#5:4:3 B4:12:2 A4:2:1 G#4:2:2",
+A7="A4:12:1 A4:2:1 B4:2:2 C#5:12:3 C#5:2:3 D5:2:4",
+A8="E5:12:5 D5:2:4 C#5:2:3 B4:16:2",
+A10="C#5:4:1 D5:4:2 E5:4:3 C#6:4:5 B5:8:4 C#6:2:5 B5:2:4 A5:2:3 G#5:2:2",
+A11="A5:12:3 A4:2:1 B4:2:2 C#5:8:3 A4:4:1 C#5:2:3 D5:2:4",
+A12="E5:8:5 C#5:4:3 D5:2:4 C#5:2:3 B4:8:2 A5:2:4 B5:2:5 A5:2:4 G#5:2:3",
+H13="A5:4:4 E5:4:1 A5:2:4 B5:2:5 A5:2:4 G#5:2:3",
+H17="A5:4:4 E5:4:1 A5:2:4 A5:1:4 B5:1:5 A5:2:4 G#5:2:3",
+RUN="A5:2:1 B5:2:2 C#6:2:3 D6:2:4 E6:2:5 C#6:2:3 B5:2:2 A5:2:1",
+A14=RUN+" G#5:8:3 A5:2:4 B5:2:5 A5:2:4 G#5:2:3",
+A16=RUN+" G#5:8:3 A5:2:4 A5:1:4 B5:1:5 A5:2:4 G#5:2:3",
+A20=RUN+" G#5:4:3 B4:4:5 G#4:4:3 E4:4:1:t",
+A21="~E4:24:1 r:4 A4:2:1 C#5:2:3",
+A29="E5:8:5 C#5:4:3 D5:2:4 C#5:2:3 B4:8:2 G#4:4:1 E4:4:4",
+A30="C#4:4:3 B3:4:2 A3:24:1",
+REST="r:32",
+FD="F#3:16:3 D3:16:5",AG="A3:16:1 G#3:16:2",AE="A3:16:1 E3:16:4",
+L1="F#3:16:3 D3:16:5:t",L2="~D3:32:5",L30="C#3:8:3 A2:24:5";
+const SCORE=[[A1,L1],[A2,L2],[A1,L1],[A2,L2],[A5,FD],[A6,AG],[A7,FD],[A8,AE],[A5,FD],[A10,AG],[A11,FD],[A12,AE],
+[H13+" "+H13,FD],[A14,AE],[H13+" "+H13,FD],[A16,AE],[H17+" "+H17,FD],[A16,AE],[H17+" "+H13,FD],[A20,AE],[A21,REST],
+[A5,FD],[A6,AG],[A7,FD],[A8,AE],[A5,FD],[A10,AG],[A11,FD],[A29,AE],[A30,L30],[REST,REST],[REST,REST]];
+
+(function(){
+  var VN={C:'Đô',D:'Rê',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'}, SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  var DUR={1:'móc ba',2:'móc kép',4:'móc đơn',8:'đen',12:'đen chấm',16:'trắng',24:'trắng chấm',32:'tròn'};
+  function vn(n){var m=n.match(/^([A-G])(#?)(\d)$/);return VN[m[1]]+(m[2]?'♯':'')+m[3];}
+  function midi(n){var m=n.match(/^([A-G])(#?)(\d)$/);return 12*(+m[3]+1)+SEMI[m[1]]+(m[2]?1:0);}
+  function parse(s){var t=0;return s.trim().split(/\s+/).map(function(tok){var cont=false;if(tok[0]==='~'){cont=true;tok=tok.slice(1);}var p=tok.split(':');var e=p[0]==='r'?{rest:true,d:+p[1]}:{n:p[0],d:+p[1],f:+p[2],tie:p[3]==='t',cont:cont};e.s=t;t+=e.d;return e;});}
+
+  // ---------- keyboard ----------
+  var order=['C','D','E','F','G','A','B'], whites=[], oct=2, idx=5;
+  while(true){var n=order[idx]+oct;whites.push(n);if(n==='E6')break;idx++;if(idx===7){idx=0;oct++;}}
+  var used={'F#':1,'C#':1,'G#':1};
+  var svg=document.getElementById('kb'),NS='http://www.w3.org/2000/svg',W=34,X0=10,H=168,keyEls={},keyPos={};
+  function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  whites.forEach(function(n,i){
+    var g=el('g',{'class':'key','data-key':n});
+    g.appendChild(el('rect',{x:X0+i*W,y:8,width:W,height:H,rx:3,'class':'key-w'+(n==='C4'?' mid':'')}));
+    var t=el('text',{x:X0+i*W+W/2,y:H-14,'class':'klab'});t.textContent=VN[n[0]]+n[1];g.appendChild(t);
+    if(n==='C4'){var t2=el('text',{x:X0+i*W+W/2,y:H+2,'class':'klab sub'});t2.textContent='Đô giữa';g.appendChild(t2);}
+    svg.appendChild(g);keyEls[n]=g;keyPos[n]={x:X0+i*W+W/2,y:H-40};
+  });
+  whites.forEach(function(n,i){
+    var L=n[0];if(L==='E'||L==='B'||i===whites.length-1)return;
+    var sharp=L+'#'+n[1];
+    var g=el('g',{'class':'key','data-key':sharp});
+    g.appendChild(el('rect',{x:X0+i*W+W*0.65,y:8,width:W*0.7,height:H*0.6,rx:2,'class':'key-b'}));
+    if(used[L+'#']){
+      var t=el('text',{x:X0+i*W+W,y:H*0.6-17,'class':'klab b'});t.textContent=VN[L]+'♯';g.appendChild(t);
+      var t3=el('text',{x:X0+i*W+W,y:H*0.6-6,'class':'klab b'});t3.textContent=n[1];g.appendChild(t3);
+    }
+    svg.appendChild(g);keyEls[sharp]=g;keyPos[sharp]={x:X0+i*W+W,y:H*0.6-40};
+  });
+  Object.keys(keyEls).forEach(function(k){keyEls[k].addEventListener('click',function(ev){ev.stopPropagation();clear();light(k,null);tone(midi(k),.35);});});
+
+  // ---------- tables ----------
+  function chip(e,h,id){return '<span class="note '+h+(e.cont?' tied':'')+'" data-note="'+e.n+'" data-f="'+e.f+'" data-id="'+id+'" title="'+(e.cont?'nối từ nốt trước — giữ, không bấm lại':DUR[e.d])+'">'+vn(e.n)+'</span>';}
+  function build(evs,h,bar){
+    var notes=[],fgs=[],durs=[];
+    evs.forEach(function(e,i){
+      var id=bar+h+i;
+      if(i>0&&e.s%8===0){notes.push('<span class="sep">·</span>');fgs.push('<span class="sep">·</span>');}
+      if(e.rest){notes.push('<span class="rest">lặng</span>');fgs.push('<span class="rest">–</span>');}
+      else{notes.push(chip(e,h,id));fgs.push('<span class="fg'+(e.cont?' tied':'')+'" data-id="'+id+'">'+(e.cont?'('+e.f+')':e.f)+'</span>');}
+      var lab=(e.rest?'nghỉ ':'')+DUR[e.d]+(e.cont?' (nối)':'');
+      var last=durs[durs.length-1];
+      if(last&&last.lab===lab)last.c++;else durs.push({lab:lab,c:1});
+    });
+    var dtxt=durs.map(function(d){return (d.c>1?d.c+' ':'')+d.lab;}).join(' – ');
+    return {n:notes.join(' '),f:fgs.join(' '),d:dtxt};
+  }
+  var POS={};function setPos(bars,lab){bars.forEach(function(b){POS[b]=lab;});}
+  setPos([1,2,3,4],'thế Rê5–La5');setPos([5,9,22,26],'quãng 8 mở');setPos([6,7,8,11,12,23,24,25,28,29],'thế La4–Mi5');
+  setPos([10,27],'1-2-3 rồi nhảy lên');setPos([13,14,15,16,17,18,19],'thế Mi5–Si5');setPos([20,21],'xuống Mi4');setPos([30],'kết La3');
+  var sig=SCORE.map(function(p){return p.join('|');});
+  var SECTIONS=[
+    ['Phần 1 · Mở đầu','nhẹ nhàng',0,3,'Tay phải lặp lại La5–Sol♯5, tay trái giữ Fa♯3 rồi Rê3. Ô 3–4 giống hệt ô 1–2.'],
+    ['Phần 2 · Giai điệu chính','liền tiếng',4,11,'Phần quen thuộc nhất của bài. Ngón 5 giữ La5 (nốt nối) trong khi ngón 1 bấm La4 phía dưới.'],
+    ['Phần 3 · Cao trào','mạnh hơn',12,19,'Móc kép liên tục. Ô 15 giống ô 13; ô 18 giống ô 16.'],
+    ['Phần 4 · Nhắc lại & kết','nhẹ dần',20,31,'Ô 22–28 lặp lại ô 5–11. Ô 30 kết bằng La3 (tay phải) và La2 (tay trái), giữ 3 phách. Ô 31–32 nghỉ.']
+  ];
+  var ALLROWS={};
+  document.getElementById('sections').innerHTML=SECTIONS.map(function(sec){
+    var rows='';
+    for(var i=sec[2];i<=sec[3];i++){
+      var r=parse(SCORE[i][0]),l=parse(SCORE[i][1]);ALLROWS[i]={r:r,l:l};
+      var R=build(r,'r',i),L=build(l,'l',i);
+      var same=sig.indexOf(sig[i]);var sub=[same<i?'giống ô '+(same+1):'',POS[i+1]||(i>=30?'nghỉ':'')].filter(Boolean).join(' · ');
+      rows+='<tr data-i="'+i+'"><td class="bar">'+(i+1)+(sub?'<small>'+sub+'</small>':'')+'</td>'
+        +'<td class="rh-h"><span class="seq">'+R.n+'</span><span class="dur">'+R.d+'</span></td><td class="fgc"><span class="seq">'+R.f+'</span></td>'
+        +'<td class="lh-h"><span class="seq">'+L.n+'</span><span class="dur">'+L.d+'</span></td><td class="fgc"><span class="seq">'+L.f+'</span></td></tr>';
+    }
+    return '<h2>'+sec[0]+' <span class="eyebrow" style="font-family:\'Be Vietnam Pro\'">'+sec[1]+'</span></h2><p>'+sec[4]+'</p>'
+      +'<div class="tbl"><table><thead><tr><th>Ô nhịp</th><th class="rh">Tay phải</th><th>Ngón</th><th class="lh">Tay trái</th><th>Ngón</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }).join('');
+
+  // ---------- highlight + sound ----------
+  function clear(){
+    svg.querySelectorAll('.key.hi').forEach(function(g){g.classList.remove('hi');});
+    svg.querySelectorAll('.kfg').forEach(function(g){g.remove();});
+    document.querySelectorAll('.note.on,.fg.on,tr.on').forEach(function(e){e.classList.remove('on');});}
+  function light(note,f){var k=keyEls[note];if(!k)return;k.classList.add('hi');
+    if(f){var p=keyPos[note];var g=el('g',{'class':'kfg'});var lab=String(f);var r=lab.length>2?14:11;
+      g.appendChild(el('circle',{cx:p.x,cy:p.y,r:r}));var t=el('text',{x:p.x,y:p.y+4.3});if(lab.length>2)t.setAttribute('font-size','10');t.textContent=lab;g.appendChild(t);svg.appendChild(g);}}
+  var ac=null;
+  function tone(m,vol){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    var now=ac.currentTime,f=440*Math.pow(2,(m-69)/12),g=ac.createGain(),o=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain();
+    o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;g2.gain.value=.2;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(ac.destination);
+    g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(vol,now+.012);g.gain.setTargetAtTime(.0001,now+.25,.25);
+    o.start(now);o2.start(now);o.stop(now+1.6);o2.stop(now+1.6);}catch(e){}}
+  document.addEventListener('click',function(ev){
+    var c=ev.target.closest('.note'),bar=ev.target.closest('td.bar');
+    if(c&&!c.closest('.legend')){
+      var was=c.classList.contains('on');clear();if(was)return;
+      c.classList.add('on');var f=document.querySelector('.fg[data-id="'+c.dataset.id+'"]');if(f)f.classList.add('on');
+      light(c.dataset.note,c.dataset.f);tone(midi(c.dataset.note),.35);return;}
+    if(bar){var tr=bar.parentNode,i=+tr.dataset.i;var wasOn=tr.classList.contains('on');clear();if(wasOn)return;tr.classList.add('on');
+      var fm={},ord=[];ALLROWS[i].r.concat(ALLROWS[i].l).forEach(function(e){if(e.rest)return;if(!fm[e.n]){fm[e.n]=[];ord.push(e.n);}if(fm[e.n].indexOf(e.f)<0)fm[e.n].push(e.f);});
+      ord.forEach(function(n){light(n,fm[n].sort().join('/'));});return;}
+    if(!ev.target.closest('#kb'))clear();
+  });
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape')clear();});
+})();
+</script>
+</body>
+</html>

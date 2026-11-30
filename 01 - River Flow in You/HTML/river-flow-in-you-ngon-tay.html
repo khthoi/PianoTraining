@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Flow – Ngón Tay</title>
+<style>
+:root{--bg:#faf8f4;--panel:#ffffff;--ink:#1f1d1a;--muted:#6b665e;--line:#e4dfd5;--rh:#2f6fdb;--rh-soft:#dbe6fb;--lh:#d9731f;--lh-soft:#f9e3cf;--wkey:#ffffff;--bkey:#232323;--btn:#f1ede5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--panel:#222025;--ink:#ecebe8;--muted:#a19c93;--line:#38353d;--rh:#6b9bff;--rh-soft:#2a3a5e;--lh:#f39a4c;--lh-soft:#4d3523;--wkey:#f1efea;--bkey:#111;--btn:#2d2a31}}
+:root[data-theme="dark"]{--bg:#17161a;--panel:#222025;--ink:#ecebe8;--muted:#a19c93;--line:#38353d;--rh:#6b9bff;--rh-soft:#2a3a5e;--lh:#f39a4c;--lh-soft:#4d3523;--wkey:#f1efea;--bkey:#111;--btn:#2d2a31}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:13.5px}
+.info b{display:block;margin-bottom:2px}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;font-weight:600}
+.tag.rh{background:var(--rh);color:#fff}.tag.lh{background:var(--lh);color:#fff}
+/* keyboard */
+.kbwrap{position:relative;width:100%;height:170px;user-select:none;margin-top:6px}
+.kb{position:absolute;inset:0}
+.wk{position:absolute;top:0;height:100%;background:var(--wkey);border:1px solid #9a948a;border-radius:0 0 5px 5px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:4px;color:#333;font-size:10px;line-height:1.1;transition:background .08s}
+.bk{position:absolute;top:0;height:60%;background:var(--bkey);border-radius:0 0 4px 4px;z-index:2;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:3px;color:#bbb;font-size:8.5px;transition:background .08s}
+.wk .o{font-size:8.5px;opacity:.7}
+.wk.mid{box-shadow:inset 0 -4px 0 #c9a227}
+.fbadge{width:22px;height:22px;border-radius:50%;display:none;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-bottom:4px;background:#fff;color:#111}
+.on .fbadge{display:flex}
+.wk.rh.new,.bk.rh.new{background:var(--rh);color:#fff}
+.wk.lh.new,.bk.lh.new{background:var(--lh);color:#fff}
+.wk.rh.hold{background:var(--rh-soft)}.bk.rh.hold{background:#34507f;color:#fff}
+.wk.lh.hold{background:var(--lh-soft)}.bk.lh.hold{background:#7a4a22;color:#fff}
+.rh .fbadge{border:2px solid var(--rh)}.lh .fbadge{border:2px solid var(--lh)}
+@media (max-width:560px){.kbwrap{height:130px}.wk{font-size:8px}.wk .o{display:none}.bk span{display:none}.fbadge{width:17px;height:17px;font-size:11px}}
+/* controls */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;font-size:14px;background:var(--btn);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.pri{background:var(--rh);color:#fff;border-color:var(--rh)}
+button:disabled{opacity:.4;cursor:default}
+.mnum{font-size:20px;font-weight:700;min-width:70px;text-align:center}
+.step{color:var(--muted);font-size:13px}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.now .col{border-radius:10px;padding:10px;border:1px solid var(--line);min-height:74px}
+.now .col h3{margin:0 0 6px;font-size:13px}
+.col.r h3{color:var(--rh)}.col.l h3{color:var(--lh)}
+.nn{display:flex;align-items:center;gap:8px;margin:3px 0}
+.nn .nm{font-size:20px;font-weight:700}
+.nn .fg{font-size:13px}
+.nn .st{font-size:12px;color:var(--muted)}
+.strip{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:7px;padding:2px 6px;font-size:12.5px;cursor:pointer;background:var(--panel)}
+.chip .f{display:inline-flex;width:17px;height:17px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.chip.r .f{background:var(--rh)}.chip.l .f{background:var(--lh)}
+.chip .d{color:var(--muted);font-size:11px}
+.chip.cur.r{outline:2px solid var(--rh)}.chip.cur.l{outline:2px solid var(--lh)}
+.chip.cont{opacity:.55;border-style:dashed}
+.chip.rest{color:var(--muted);cursor:default}
+.lbl{font-size:12px;font-weight:600;margin-top:4px}
+.lbl.r{color:var(--rh)}.lbl.l{color:var(--lh)}
+.mrow{border-top:1px solid var(--line);padding:8px 0}
+.mrow.sel{background:color-mix(in srgb,var(--rh) 7%,transparent)}
+.mhead{display:flex;gap:8px;align-items:baseline;cursor:pointer}
+.mhead b{font-size:15px}.mhead span{font-size:12px;color:var(--muted)}
+.mgrid{display:flex;flex-wrap:wrap;gap:4px}
+@media (max-width:560px){.now{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>River Flow in You (bản dễ) – Nốt &amp; Ngón tay</h1>
+<div class="sub">Tốc độ ♩ = 60 · Nhịp 4/4 · 32 ô nhịp · Đô4 = Đô giữa (phím có vạch vàng)</div>
+
+<div class="card info">
+  <div><b>Hoá biểu: 3 dấu thăng</b>Fa#, Đô#, Sol# — mọi nốt Fa, Đô, Sol trong bài đều đánh <u>phím đen</u> ngay bên phải.</div>
+  <div><b>Số ngón (cả 2 tay)</b>1 = cái · 2 = trỏ · 3 = giữa · 4 = áp út · 5 = út</div>
+  <div><b>Màu</b><span class="tag rh">Tay phải – khoá Sol</span> <span class="tag lh">Tay trái – khoá Fa</span><br>Đậm = bấm mới · Nhạt = đang giữ</div>
+  <div><b>Tay trái cố định cả bài</b>Ngón 5 = Rê3, 4 = Mi3, 3 = Fa#3, 2 = Sol#3, 1 = La3 (trừ ô 30).</div>
+</div>
+
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <div class="row">
+      <button id="pm" aria-label="Ô trước">◀ Ô</button>
+      <div class="mnum" id="mn">Ô 1</div>
+      <button id="nm" aria-label="Ô sau">Ô ▶</button>
+    </div>
+    <div class="row">
+      <button id="ps">◀ Nốt trước</button>
+      <button id="ns" class="pri">Nốt tiếp ▶</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button id="playM">▶ Nghe ô này</button>
+    <button id="playF">▶ Nghe từ ô này đến hết</button>
+    <button id="stop">■ Dừng</button>
+    <label class="step">Tốc độ <select id="bpm"><option value="30">30 (rất chậm)</option><option value="45">45</option><option value="60" selected>60 (gốc)</option></select></label>
+    <span class="step" id="stepinfo"></span>
+  </div>
+
+  <div class="kbwrap"><div class="kb" id="kb"></div></div>
+
+  <div class="now">
+    <div class="col r"><h3>Tay phải (khoá Sol)</h3><div id="nowR"></div></div>
+    <div class="col l"><h3>Tay trái (khoá Fa)</h3><div id="nowL"></div></div>
+  </div>
+  <div class="lbl r">Các nốt tay phải trong ô</div><div class="strip" id="stripR"></div>
+  <div class="lbl l">Các nốt tay trái trong ô</div><div class="strip" id="stripL"></div>
+  <div class="step">Mẹo: dùng phím mũi tên ← → trên bàn phím máy tính để đi từng nốt. Bấm vào phím đàn trên màn hình để nghe thử.</div>
+</div>
+
+<div class="card">
+  <b>Toàn bài – bấm vào ô để luyện</b>
+  <div class="step">Ký hiệu độ dài: tròn (4 phách) · trắng (2) · trắng. = trắng chấm dôi (3) · đen (1) · đen. = đen chấm dôi (1½) · đơn = móc đơn (½) · kép = móc kép (¼) · ba = móc ba (⅛). Nốt nét đứt = đang giữ từ nốt trước (dấu nối), không bấm lại.</div>
+  <div id="all"></div>
+</div>
+<div class="sub">Ngón tay trong bản nhạc gốc không được ghi, nên đây là ngón gợi ý theo cách bấm chuẩn (giữ thế tay 5 ngón, luồn ngón cái khi chạy gam).</div>
+</div>
+
+<script>
+const NAMES={C:'Đô',D:'Rê',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'};
+const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const LET=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function midi(n){const m=n.match(/^([A-G])(#?)(\d)$/);return 12*(+m[3]+1)+SEMI[m[1]]+(m[2]?1:0)}
+function vnName(n){const m=n.match(/^([A-G])(#?)(\d)$/);return NAMES[m[1]]+(m[2]?'#':'')+m[3]}
+function midiName(m){return LET[m%12]+(Math.floor(m/12)-1)}
+const DUR={1:'móc ba',2:'móc kép',4:'móc đơn',8:'nốt đen',12:'đen chấm dôi',16:'nốt trắng',24:'trắng chấm dôi',32:'nốt tròn'};
+const DS={1:'ba',2:'kép',4:'đơn',8:'đen',12:'đen.',16:'trắng',24:'trắng.',32:'tròn'};
+
+// Dữ liệu: nốt:độ dài(đơn vị móc ba, 1 ô = 32):ngón[:t = bắt đầu dấu nối]; ~ = nốt được nối (giữ); r = nghỉ
+const A1="A5:4:5 G#5:4:4 A5:4:5 G#5:4:4 A5:4:5 E5:4:2 A5:4:5 D5:4:1:t",
+A2="~D5:24:1 r:4 A4:2:1 C#5:2:3",
+A5="A5:4:5 G#5:2:4 A5:2:5:t ~A5:2:5 A4:2:1 G#5:2:4 A5:2:5:t ~A5:2:5 A4:2:1 E5:2:3 A5:2:5:t ~A5:2:5 A4:2:1 D5:2:2 A4:2:1",
+A6="C#5:4:3 D5:4:4 E5:4:5 C#5:4:3 B4:12:2 A4:2:1 G#4:2:2",
+A7="A4:12:1 A4:2:1 B4:2:2 C#5:12:3 C#5:2:3 D5:2:4",
+A8="E5:12:5 D5:2:4 C#5:2:3 B4:16:2",
+A10="C#5:4:1 D5:4:2 E5:4:3 C#6:4:5 B5:8:4 C#6:2:5 B5:2:4 A5:2:3 G#5:2:2",
+A11="A5:12:3 A4:2:1 B4:2:2 C#5:8:3 A4:4:1 C#5:2:3 D5:2:4",
+A12="E5:8:5 C#5:4:3 D5:2:4 C#5:2:3 B4:8:2 A5:2:4 B5:2:5 A5:2:4 G#5:2:3",
+H13="A5:4:4 E5:4:1 A5:2:4 B5:2:5 A5:2:4 G#5:2:3",
+H17="A5:4:4 E5:4:1 A5:2:4 A5:1:4 B5:1:5 A5:2:4 G#5:2:3",
+RUN="A5:2:1 B5:2:2 C#6:2:3 D6:2:4 E6:2:5 C#6:2:3 B5:2:2 A5:2:1",
+A14=RUN+" G#5:8:3 A5:2:4 B5:2:5 A5:2:4 G#5:2:3",
+A16=RUN+" G#5:8:3 A5:2:4 A5:1:4 B5:1:5 A5:2:4 G#5:2:3",
+A20=RUN+" G#5:4:3 B4:4:5 G#4:4:3 E4:4:1:t",
+A21="~E4:24:1 r:4 A4:2:1 C#5:2:3",
+A29="E5:8:5 C#5:4:3 D5:2:4 C#5:2:3 B4:8:2 G#4:4:1 E4:4:4",
+A30="C#4:4:3 B3:4:2 A3:24:1",
+REST="r:32",
+FD="F#3:16:3 D3:16:5",AG="A3:16:1 G#3:16:2",AE="A3:16:1 E3:16:4",
+L1="F#3:16:3 D3:16:5:t",L2="~D3:32:5",L30="C#3:8:3 A2:24:5";
+const SCORE=[[A1,L1],[A2,L2],[A1,L1],[A2,L2],[A5,FD],[A6,AG],[A7,FD],[A8,AE],[A5,FD],[A10,AG],[A11,FD],[A12,AE],
+[H13+" "+H13,FD],[A14,AE],[H13+" "+H13,FD],[A16,AE],[H17+" "+H17,FD],[A16,AE],[H17+" "+H13,FD],[A20,AE],[A21,REST],
+[A5,FD],[A6,AG],[A7,FD],[A8,AE],[A5,FD],[A10,AG],[A11,FD],[A29,AE],[A30,L30],[REST,REST],[REST,REST]];
+
+function parse(s){return s.trim().split(/\s+/).map(tok=>{let cont=false;if(tok[0]=='~'){cont=true;tok=tok.slice(1)}const p=tok.split(':');if(p[0]=='r')return{rest:true,d:+p[1]};return{n:p[0],m:midi(p[0]),d:+p[1],f:+p[2],tie:p[3]=='t',cont}})}
+
+// build events
+const M=SCORE.map((pair,i)=>{const o={};['r','l'].forEach((h,k)=>{let t=i*32;o[h]=parse(pair[k]).map(e=>{e.s=t;e.h=h;e.mi=i;t+=e.d;return e});if(t!==(i+1)*32)console.warn('Sai tổng ô',i+1,h,t-i*32)});return o});
+['r','l'].forEach(h=>{const flat=M.flatMap(x=>x[h]);flat.forEach((e,i)=>{if(e.rest)return;e.snd=e.d;let j=i;while(flat[j].tie&&flat[j+1]&&flat[j+1].cont){e.snd+=flat[j+1].d;j++}});});
+const ALL=M.flatMap(x=>[...x.r,...x.l]).filter(e=>!e.rest);
+function stepsOf(i){const set=new Set();[...M[i].r,...M[i].l].forEach(e=>{if(!e.rest&&!e.cont)set.add(e.s)});const a=[...set].sort((x,y)=>x-y);return a.length?a:[i*32]}
+
+// keyboard
+const LO=midi('A2'),HI=midi('E6'),BL=[1,3,6,8,10];
+const kb=document.getElementById('kb');const keyEl={};
+const whites=[];for(let m=LO;m<=HI;m++)if(!BL.includes(m%12))whites.push(m);
+const W=100/whites.length;
+whites.forEach((m,i)=>{const d=document.createElement('div');d.className='wk'+(m===60?' mid':'');d.style.left=(i*W)+'%';d.style.width=W+'%';const n=midiName(m);d.innerHTML=`<div class="fbadge"></div><div>${NAMES[n[0]]}</div><div class="o">${n.slice(-1)}</div>`;d.onclick=()=>{ensureAC();tone(m,ac.currentTime,.6,.35)};kb.appendChild(d);keyEl[m]=d});
+for(let m=LO;m<=HI;m++)if(BL.includes(m%12)){const wi=whites.indexOf(m-1);const bw=W*.62;const d=document.createElement('div');d.className='bk';d.style.left=((wi+1)*W-bw/2)+'%';d.style.width=bw+'%';const n=midiName(m);d.innerHTML=`<div class="fbadge"></div><span>${NAMES[n[0]]}#</span>`;d.onclick=()=>{ensureAC();tone(m,ac.currentTime,.6,.35)};kb.appendChild(d);keyEl[m]=d}
+
+// state
+let cur=0,stepIdx=0,steps=stepsOf(0);
+const $=id=>document.getElementById(id);
+function activeAt(T){return ALL.filter(e=>e.s<=T&&T<e.s+e.d)}
+function renderStep(){const T=steps[stepIdx];
+  Object.values(keyEl).forEach(k=>{k.classList.remove('rh','lh','new','hold','on');k.querySelector('.fbadge').textContent=''});
+  const act=activeAt(T);const out={r:[],l:[]};
+  act.forEach(e=>{const isNew=e.s===T&&!e.cont;const k=keyEl[e.m];if(k){k.classList.add(e.h==='r'?'rh':'lh',isNew?'new':'hold','on');k.querySelector('.fbadge').textContent=e.f}out[e.h].push({e,isNew})});
+  ['r','l'].forEach(h=>{$(h==='r'?'nowR':'nowL').innerHTML=out[h].length?out[h].map(({e,isNew})=>`<div class="nn"><span class="nm">${vnName(e.n)}</span><span class="fg">ngón <b>${e.f}</b></span><span class="st">${isNew?'bấm · '+DUR[e.d]+(e.tie?' + giữ sang nốt nối':''):'đang giữ (dấu nối)'}</span></div>`).join(''):'<span class="st">— nghỉ / không bấm —</span>'});
+  document.querySelectorAll('.strip .chip').forEach(c=>c.classList.toggle('cur',+c.dataset.s===T||(c.dataset.s<=T&&T<+c.dataset.e&&c.dataset.new==='1')));
+  const beat=((T-cur*32)/8)+1;$('stepinfo').textContent=`Nốt ${stepIdx+1}/${steps.length} · phách ${Number.isInteger(beat)?beat:beat.toFixed(2).replace(/0$/,'')}`;
+  $('ps').disabled=cur===0&&stepIdx===0;$('ns').disabled=cur===M.length-1&&stepIdx===steps.length-1;
+}
+function chip(e){if(e.rest)return `<span class="chip rest">nghỉ ${DS[e.d]}</span>`;return `<span class="chip ${e.h}${e.cont?' cont':''}" data-s="${e.s}" data-e="${e.s+e.d}" data-new="${e.cont?0:1}" data-m="${e.mi}">${vnName(e.n)}<span class="f">${e.f}</span><span class="d">${DS[e.d]}</span></span>`}
+function renderMeasure(){steps=stepsOf(cur);$('mn').textContent='Ô '+(cur+1);$('pm').disabled=cur===0;$('nm').disabled=cur===M.length-1;
+  $('stripR').innerHTML=M[cur].r.map(chip).join('');$('stripL').innerHTML=M[cur].l.map(chip).join('');
+  document.querySelectorAll('.strip .chip[data-s]').forEach(c=>c.onclick=()=>{if(c.dataset.new==='1'){stepIdx=steps.indexOf(+c.dataset.s);renderStep()}});
+  document.querySelectorAll('.mrow').forEach((r,i)=>r.classList.toggle('sel',i===cur));renderStep()}
+function go(i,s=0){stopPlay();cur=Math.max(0,Math.min(M.length-1,i));renderMeasure();stepIdx=s<0?steps.length-1:s;renderStep()}
+function next(){if(stepIdx<steps.length-1){stepIdx++;renderStep()}else if(cur<M.length-1){go(cur+1)}}
+function prev(){if(stepIdx>0){stepIdx--;renderStep()}else if(cur>0){go(cur-1,-1)}}
+$('ns').onclick=()=>{stopPlay();next()};$('ps').onclick=()=>{stopPlay();prev()};
+$('nm').onclick=()=>go(cur+1);$('pm').onclick=()=>go(cur-1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stopPlay();next()}else if(e.key==='ArrowLeft'){stopPlay();prev()}});
+
+// full list
+const sig=SCORE.map(p=>p.join('|'));
+$('all').innerHTML=M.map((x,i)=>{const same=sig.indexOf(sig[i]);const note=same<i?`giống ô ${same+1}`:(i>=30?'nghỉ':'');
+  return `<div class="mrow" data-i="${i}"><div class="mhead"><b>Ô ${i+1}</b><span>${note}</span></div><div class="lbl r">Tay phải</div><div class="mgrid">${x.r.map(chip).join('')}</div><div class="lbl l">Tay trái</div><div class="mgrid">${x.l.map(chip).join('')}</div></div>`}).join('');
+document.querySelectorAll('.mrow').forEach(r=>r.onclick=ev=>{const i=+r.dataset.i;const c=ev.target.closest('.chip[data-s]');go(i);if(c&&c.dataset.new==='1'){stepIdx=steps.indexOf(+c.dataset.s);renderStep()}window.scrollTo({top:0,behavior:'smooth'})});
+
+// audio
+let ac,master,timers=[],playing=false;
+function ensureAC(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.6;master.connect(ac.destination)}if(ac.state==='suspended')ac.resume()}
+function tone(m,when,dur,vol){const f=440*Math.pow(2,(m-69)/12);const g=ac.createGain();const o=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;g2.gain.value=.2;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(master);
+  g.gain.setValueAtTime(0.0001,when);g.gain.exponentialRampToValueAtTime(vol,when+.012);g.gain.exponentialRampToValueAtTime(vol*.35,when+Math.min(dur,1.2)*.7+.02);g.gain.setTargetAtTime(0.0001,when+dur,.07);const end=when+dur+.5;o.start(when);o2.start(when);o.stop(end);o2.stop(end)}
+function stopPlay(){timers.forEach(clearTimeout);timers=[];playing=false;if(master){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(0,ac.currentTime);const mg=master;master=ac.createGain();master.gain.value=.6;master.connect(ac.destination);setTimeout(()=>mg.disconnect(),50)}}
+function play(fromM,toM){stopPlay();ensureAC();playing=true;const u=60/(+$('bpm').value)/8;const t0=ac.currentTime+.15;const startT=fromM*32,endT=(toM+1)*32;
+  ALL.filter(e=>!e.cont&&e.s>=startT&&e.s<endT).forEach(e=>tone(e.m,t0+(e.s-startT)*u,Math.max(e.snd*u,.12),e.h==='r'?.33:.24));
+  for(let i=fromM;i<=toM;i++){stepsOf(i).forEach((T,k)=>{timers.push(setTimeout(()=>{if(cur!==i){cur=i;renderMeasure()}stepIdx=k;renderStep()},(T-startT)*u*1000+150))})}
+  timers.push(setTimeout(()=>{playing=false},(endT-startT)*u*1000+400))}
+$('playM').onclick=()=>play(cur,cur);$('playF').onclick=()=>play(cur,M.length-1);$('stop').onclick=stopPlay;
+
+renderMeasure();
+</script>
+</body>
+</html>
